@@ -17,26 +17,14 @@ jobs:
       - name: Decodificar y verificar imágenes
         run: |
           set -euo pipefail
-          base64 -d data/city-color.webp.b64 > data/city-color.webp
-          echo "e61147d91cbc8735b7e199fac2c84e9365dd0bce14c6e55df533cc904e79f52e  data/city-color.webp" | sha256sum -c -
-          base64 -d data/city-height.png.b64 > data/city-height.png
-          echo "d1947d9f7797bfd2eb41d17c2c11dd49ffef45119348fd22e709b8c3a75151e9  data/city-height.png" | sha256sum -c -
-          base64 -d data/city-surface.webp.b64 > data/city-surface.webp
-          echo "842f83ba60fa5d0fa199b0196fbdd2442fb3b20cfba8b5295b96702cd8a7f813  data/city-surface.webp" | sha256sum -c -
-          base64 -d data/outer-color.webp.b64 > data/outer-color.webp
-          echo "aa7422224adcb8afb125044f2f9a71ab04ef0b5374c63a97da176a6553422e3e  data/outer-color.webp" | sha256sum -c -
-          base64 -d data/outer-height.png.b64 > data/outer-height.png
-          echo "858ba3c0c715a6f6a7477db5bd9d5b66701ff6965416d20f0fe3f12f85aec2da  data/outer-height.png" | sha256sum -c -
-          base64 -d data/outer-surface.webp.b64 > data/outer-surface.webp
-          echo "2a5bbf52a46f42fc7b67de5b5949293713a6a207615b323644cad59b750516ed  data/outer-surface.webp" | sha256sum -c -
-          base64 -d data/terrain.png.b64 > data/terrain.png
-          echo "78e8049715b011091944f93c076b7452e1500859c2da00391ea86c5fa645f41b  data/terrain.png" | sha256sum -c -
+          base64 -d og-preview.jpg.b64 > og-preview.jpg
+          echo "33e118f5d4eb82faa325396822347a621caf4f1ee232f39a141bd54ac9346a79  og-preview.jpg" | sha256sum -c -
       - name: Guardar imágenes y eliminar archivos temporales
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/city-color.webp data/city-height.png data/city-surface.webp data/outer-color.webp data/outer-height.png data/outer-surface.webp data/terrain.png
-          git rm data/city-color.webp.b64 data/city-height.png.b64 data/city-surface.webp.b64 data/outer-color.webp.b64 data/outer-height.png.b64 data/outer-surface.webp.b64 data/terrain.png.b64
+          git add og-preview.jpg
+          git rm og-preview.jpg.b64
           git commit -m "Restaurar imágenes binarias y quitar archivos temporales"
           git push
